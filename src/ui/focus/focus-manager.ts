@@ -1,7 +1,6 @@
 import type { Diagnostics } from "../../core/diagnostics";
 import {
   normalizeRemoteKey,
-  type RemoteCommand,
   type RemoteKeyOverrides
 } from "./remote-key";
 
