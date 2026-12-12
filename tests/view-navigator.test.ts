@@ -26,6 +26,7 @@ function createNavigation(): {
   liveButton: HTMLButtonElement;
   libraryButton: HTMLButtonElement;
   homeAction: HTMLButtonElement;
+  livePrimary: HTMLButtonElement;
   liveAction: HTMLButtonElement;
 } {
   const root = document.createElement("div");
