@@ -1,0 +1,2 @@
+export interface PlatformAdapter { readonly name: string; readonly isTv: boolean; }
+export function createPlatformAdapter(): PlatformAdapter { const isTiVo = /tivo|vewd/i.test(navigator.userAgent); return isTiVo ? { name: "TiVo OS", isTv: true } : { name: "Browser", isTv: false }; }
