@@ -1,27 +1,30 @@
 # M0 — Hi-Level target-device test plan
 
 **Record opened:** 12 December 2026  
-**Owner-provided access:** A personally owned Hi-Level television is available for testing.  
-**Current state:** BLOCKED pending exact model and OS confirmation. No physical-device test has passed.
+**Owner-provided access:** A personally owned Hi-Level 40HRT900 television is available for testing.  
+**Current state:** Exact model and TiVo OS product identity confirmed from the owner and model-specific documentation. Physical runtime, firmware, developer access, and all M0 execution tests remain NOT TESTED. No physical-device test has passed.
 
 ## 1. Identify the exact television
 
 Do not identify the target only as “Hi-Level”. Record:
 
-- [ ] Full model/product code from the rear label (include suffixes).
+- [x] Full model/product code: **Hi-Level 40HRT900** (owner-confirmed from rear product label).
 - [ ] Product/serial label photo retained locally by the owner; redact serial number before sharing.
 - [ ] Software / firmware version from Settings > About, System Information, or the equivalent menu.
-- [ ] TiVo OS presence confirmed from the actual home screen / Settings UI.
+- [x] Model identity is a TiVo OS model: the model-specific manual cover states “Smart TV Powered by TiVo”; retail listing also states “Powered by TiVo”.
+- [ ] Confirm the running unit's User-Agent contains `TiVoOS/` when launched in the app/browser context (this verifies runtime, not just model family).
 - [ ] TV resolution and region.
 - [ ] Remote-control model or a clear photo of the remote (avoid including personal information).
 
 The model code is normally printed on the rear product label. Do not open the TV or enter an undocumented service menu to collect this information.
 
+Model-specific reference: [40HRT900 Turkish user manual](https://dosya.epey.com/971928/hi-level-40hrt900-815.pdf) (cover identifies it as “Smart TV Powered by TiVo”); [A101 product listing](https://www.a101.com.tr/kapida/elektronik/hi-level-40hrt900-40-full-hd-uydu-alicili-smart-tv_p-26053293) independently identifies the product as “Powered by TiVo”.
+
 **Important:** Hi-Level models do not all share the same OS. A public listing or another model's manual is not proof about this unit. Record only what the physical TV reports.
 
 ## 2. Confirm an authorized development route (F01)
 
-Only proceed if the TV is confirmed to run TiVo OS.
+The 40HRT900 model is documented as TiVo-powered. Continue by verifying the actual firmware/runtime and the approved developer route on the unit.
 
 - [ ] Open All Apps and check whether **URL Loader** is installed.
 - [ ] If available, determine whether the owner has an authorized developer PIN through the applicable TiVo/Xperi developer contact.

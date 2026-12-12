@@ -66,14 +66,14 @@ The following are not implemented or verified yet:
 | Field | Current evidence | Status |
 |---|---|---|
 | Ownership/access | Owner has their own Hi-Level TV and can physically test it | CONFIRMED |
-| Exact model / product code | Not supplied; must be read from the rear product label or Settings > About | PENDING |
-| Operating system | TiVo OS not yet confirmed on this exact unit | NOT TESTED |
-| Firmware / software build | Not supplied | PENDING |
+| Exact model / product code | Hi-Level 40HRT900 (owner-confirmed from product label) | CONFIRMED |
+| Operating system | Model-specific 40HRT900 manual identifies the product as “Smart TV Powered by TiVo”; retail listing independently says “Powered by TiVo” | MODEL CONFIRMED; on-device runtime token pending |
+| Firmware / software build | Not supplied; check Settings > About / System Information | PENDING |
 | URL Loader availability | Not checked on device | NOT TESTED |
 | Developer PIN / authorized access | Not confirmed; do not share PIN in chat or repository | NOT TESTED |
 | Remote model / key events | Not recorded | NOT TESTED |
 
-Hi-Level is a brand, not a sufficient platform identifier. Public product listings include Hi-Level televisions with different operating systems, while some exact Hi-Level models are documented as TiVo-powered. Treat these as candidate references only; do not infer the owner’s platform from brand or screen size. See [M0 device test plan](./docs/M0-DEVICE-TEST-PLAN.md).
+The owner-confirmed 40HRT900 matches the model-specific manual titled “40HRT900 40” FHD Smart TV Powered by TiVo” and the product listing. TiVo OS is therefore confirmed for the model identity; the actual unit's running firmware/runtime still needs on-device confirmation (User-Agent should contain `TiVoOS/`). See [M0 device test plan](./docs/M0-DEVICE-TEST-PLAN.md).
 
 **Purpose:** Determine whether the intended IPTV use case can be supported on the actual TiVo device and through an allowed development and distribution path. This is a small technical prototype, not the production application.
 
