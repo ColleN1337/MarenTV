@@ -144,6 +144,13 @@ The current M1 implementation on `main` includes:
 - Fixed-code diagnostics that do not accept raw exception objects, stack traces, URLs, or provider payloads.
 - Automated platform, focus, navigation, diagnostics, error-boundary, and app-bootstrap tests.
 
+**Automated validation evidence (12 December 2026):**
+- GitHub Actions run #27: PASS — [workflow run](https://github.com/ColleN1337/MarenTV/actions/runs/48954346468).
+- Node.js 22.13.0 and ESLint 10.10 toolchain.
+- ESLint: PASS; TypeScript strict typecheck: PASS.
+- Vitest: 7 test files and 40 tests passed.
+- Vite production build: PASS. Build output is a desktop/browser bundle; TiVo compatibility is not implied.
+
 **Pending / NOT TESTED:**
 - Target TiVo TV model, firmware, and approved developer route are not yet recorded.
 - Actual TiVo remote key event values and vendor-specific mapping are NOT TESTED. Only standard DOM keys are enabled by default; vendor mappings remain injectable.
