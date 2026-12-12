@@ -4,7 +4,7 @@
 **Application model:** Standalone TypeScript / HTML5 web application  
 **Reference project:** https://github.com/bugrakoc/PopTV  
 **Roadmap basis:** PopTV TiVo OS Technical Feasibility Report, 12 December 2026  
-**Status:** Planned — milestone completion requires evidence and review.
+**Status:** M1 IN PROGRESS — limited-scope foundation work explicitly authorized; M0 device feasibility remains NOT STARTED.
 
 ---
 
@@ -28,9 +28,9 @@ The first target is TiVo OS. Keeping the codebase adaptable to other web-based T
 
 ## 2. Current repository baseline
 
-The repository currently contains an initial TypeScript/Vite project shell, a minimal application entry point, a basic runtime adapter, a placeholder UI shell, a Vitest configuration, and a GitHub Actions workflow.
+The repository contains a TypeScript/Vite application shell. M1 implementation is now in progress on `main`, building on the scaffold. M0 device feasibility is separate and has not been started or passed.
 
-This is **initial project scaffolding only**. It does not mean M0 or M1 is complete. The following are not implemented or verified yet:
+The following are not implemented or verified yet:
 
 - TiVo device access, physical-device compatibility, and deployment permissions.
 - IPTV provider access, M3U/Xtream, XMLTV/EPG, or TMDB.
@@ -109,7 +109,7 @@ Performance and memory acceptance thresholds are not set in advance by this road
 
 ## 5. M1 — Application foundation and TV navigation
 
-**Entry condition:** M0 has a recorded GO decision, or a specifically approved limited scope.
+**Entry condition:** M0 has a recorded GO decision, or a specifically approved limited scope. On 12 December 2026, the project owner explicitly authorized limited-scope M1 foundation work on `main`. This authorization does not constitute an M0 GO decision and does not authorize M2 provider integration, M3 playback, or physical-device claims.
 
 **Scope:**
 
@@ -129,6 +129,28 @@ Performance and memory acceptance thresholds are not set in advance by this road
 - Focus is visible, deterministic, and restored after view changes.
 - Type checking, unit tests, and production build run successfully in CI.
 - No IPTV provider, playback, or storage capability is claimed without test evidence.
+
+### M1 implementation status
+
+**Status:** IN PROGRESS
+
+The current M1 implementation on `main` includes:
+- Application composition root with lifecycle cleanup and retryable error boundary.
+- Strict TypeScript checks, ESLint policy, Vitest/jsdom conventions, and CI lint/typecheck/test/build steps.
+- TV-first shell with Home, Live TV, and Film & Series navigation placeholders.
+- Standard DOM remote-key mapping, configurable legacy-key overrides, directional focus handling, and horizontal focus-group boundaries.
+- View history and restoration of the last focused control when returning to a view.
+- Runtime/API-presence capability detection without treating API presence as proof of codec, storage-quota, CORS, or device compatibility.
+- Fixed-code diagnostics that do not accept raw exception objects, stack traces, URLs, or provider payloads.
+- Automated platform, focus, navigation, diagnostics, error-boundary, and app-bootstrap tests.
+
+**Pending / NOT TESTED:**
+- Target TiVo TV model, firmware, and approved developer route are not yet recorded.
+- Actual TiVo remote key event values and vendor-specific mapping are NOT TESTED. Only standard DOM keys are enabled by default; vendor mappings remain injectable.
+- Launch, focus behavior, and view navigation on physical TiVo hardware are NOT TESTED.
+- Production-bundle compatibility with the target Vewd/Chromium version is NOT TESTED.
+
+M1 must remain IN PROGRESS until its physical-device acceptance criteria are verified. Passing desktop CI does not close those items.
 
 ## 6. M2 — M3U/Xtream data access and content classification
 
