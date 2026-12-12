@@ -12,7 +12,7 @@ A standalone TypeScript/HTML5 IPTV application targeting TiVo OS.
 
 ## Requirements
 
-- Node.js 20.19+ or 22.12+
+- Node.js 20.19+, 22.13+, or 24+
 - npm 10+
 
 ## Development
