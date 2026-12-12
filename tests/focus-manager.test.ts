@@ -152,6 +152,15 @@ describe("FocusManager", () => {
       column: 0
     });
 
+    // Make a control in another group geometrically reachable to the right.
+    // Horizontal navigation must still honor the explicit group boundary.
+    vi.spyOn(lastNavItem, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(400, 20, 100, 40)
+    );
+    vi.spyOn(firstAction, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(600, 120, 100, 40)
+    );
+
     manager = new FocusManager(root);
     lastNavItem.focus();
     pressKey(lastNavItem, "ArrowRight");
