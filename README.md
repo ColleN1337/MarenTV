@@ -1,15 +1,14 @@
 # MarenTV
 
-A TiVo OS–targeted IPTV application built with TypeScript and HTML5.
-
-> The repository currently contains the development foundation only. IPTV features and the M0 device-feasibility prototype are intentionally out of scope until explicitly approved.
+A standalone TypeScript/HTML5 IPTV application targeting TiVo OS.
 
 ## Status
 
-- Project scaffold: in progress
-- Platform: TiVo OS (Vewd/Chromium-based runtime; target-device compatibility must be verified)
-- Stack: TypeScript, Vite, Vitest
-- Architecture: platform-independent core with browser and TiVo adapters
+- **Current milestone:** M1 — application foundation and TV navigation (**IN PROGRESS**).
+- **M0 feasibility:** NOT STARTED. Physical TiVo device access and runtime compatibility have not been verified.
+- **Target platform:** TiVo OS. A desktop browser is used for development and automated tests only.
+- **Stack:** TypeScript, Vite, ESLint, Vitest, jsdom.
+- **Reference project:** [bugrakoc/PopTV](https://github.com/bugrakoc/PopTV), used as a behavioral reference only.
 
 ## Requirements
 
@@ -21,35 +20,51 @@ A TiVo OS–targeted IPTV application built with TypeScript and HTML5.
 ```bash
 npm install
 npm run dev
+npm run lint
 npm run typecheck
 npm test
 npm run build
 ```
 
+The Vite server listens on `0.0.0.0`. A successful desktop build does **not** prove TiVo OS compatibility.
+
+## M1 foundation
+
+- Application composition root and explicit platform boundary.
+- Runtime/API-presence detection for Fetch, localStorage, IndexedDB, MediaSource, Web Worker, and Pointer Events.
+- TV-first shell with visible focus styling.
+- Standard DOM D-pad, OK/Enter, and Back/Esc mapping. Vendor-specific numeric key codes are injectable and remain unconfigured until tested on the target remote.
+- Focus groups/rows, directional movement, view history, and focus restoration.
+- Retryable error boundary and fixed-code diagnostics that do not log raw exceptions or sensitive URLs.
+- ESLint, strict TypeScript, Vitest/jsdom tests, and GitHub Actions checks.
+
+The Live TV and Film & Series sections are navigation placeholders only. They do not load playlists or play media.
+
 ## Project structure
 
 ```text
 src/
-  app/          Application composition and bootstrap
-  core/         Platform-independent primitives
-  domain/       Domain contracts and models
-  data/         Data-source and storage adapters (scaffold only)
-  player/       Playback abstraction (no implementation yet)
-  platform/
-    browser/    Browser runtime adapter
-    tivo/       TiVo-specific capability boundary
-  ui/           TV-first UI shell and focus/navigation foundation
-  styles/       Global styles and design tokens
-tests/          Unit and contract tests
+  app/          Composition root, error boundary and lifecycle
+  core/         Safe diagnostics contracts
+  domain/       Future platform-independent domain rules
+  data/         Future M3U/Xtream/EPG adapters
+  player/       Future playback boundary
+  platform/     Runtime detection and future TiVo/browser adapters
+  ui/
+    focus/      Remote-key normalization and focus management
+    navigation/ View history and focus restoration
+  styles/       TV-first design tokens and styles
+tests/          Platform, focus, navigation, diagnostics and bootstrap tests
+docs/           Architecture decisions
 ```
 
 ## Scope and guardrails
 
-- PopTV is a behavioral and domain reference; Android/Kotlin code is not copied or ported verbatim.
-- No IPTV playlists, provider credentials, streams, proxy, EPG, TMDB integration, or playback implementation are included in this scaffold.
-- M0 feasibility work on a physical TiVo device is a separate, approval-gated phase.
+- M1 foundation work is explicitly authorized; this does not mean M0 passed.
+- No IPTV provider integration, playlists, credentials, proxy, EPG, TMDB, persistent storage policy, or playback is implemented.
+- API presence is not proof of media-format or hardware support.
+- Physical-device tests that have not been run must remain NOT TESTED.
 - Never commit real provider URLs, credentials, tokens, or personal playlist data.
+- License to be determined before public distribution.
 
-## License
-
-License to be determined before public distribution.
+See [ROADMAP.md](./ROADMAP.md) for milestones, decision gates, and current evidence.
