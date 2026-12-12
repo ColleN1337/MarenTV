@@ -158,6 +158,22 @@ export class FocusManager {
         continue;
       }
 
+      // Explicit focus groups/rows are horizontal navigation boundaries.
+      // This prevents a geometrically nearby control in another row from
+      // stealing focus when the user reaches the end of the current group.
+      if (direction === "left" || direction === "right") {
+        const group = current.dataset.focusGroup;
+        const row = current.dataset.focusRow;
+
+        if (group && candidate.dataset.focusGroup !== group) {
+          continue;
+        }
+
+        if (!group && row && candidate.dataset.focusRow !== row) {
+          continue;
+        }
+      }
+
       const rect = candidate.getBoundingClientRect();
 
       if (rect.width === 0 && rect.height === 0) {
