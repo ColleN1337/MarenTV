@@ -1,7 +1,7 @@
 # MarenTV Development Roadmap
 
 **Current milestone:** M1 — Foundation  
-**Implementation status:** M1 source implementation and automated CI validation passed (GitHub Actions run #3, 12 December 2026). Physical TiVo-device validation remains open.  
+**Implementation status:** M1 source implementation and automated CI validation passed (GitHub Actions run #8, 12 December 2026). Physical TiVo-device validation remains open.  
 **Platform status:** TiVo OS compatibility is not yet established on a physical target device.
 
 This roadmap follows the M0–M9 sequence in the TiVo OS technical feasibility report dated 12 December 2026. The roadmap is an implementation plan, not a claim that the physical-device feasibility gate has passed.
@@ -71,7 +71,7 @@ M1 can establish the UI and navigation foundation while M0 is open, but provider
 4. Focus remains visible and usable at TV-sized resolutions.
 5. No provider credentials, playlist parsing, network proxy or media playback code is introduced.
 
-**Current result:** GitHub Actions run #3 on 12 December 2026 passed on Node.js 22.12.0: dependency installation, strict typecheck, 3 test files / 29 tests and production build all succeeded. Physical TiVo-device acceptance remains pending; desktop CI does not certify the TV runtime.
+**Current result:** GitHub Actions run #8 on 12 December 2026 passed on Node.js 22.12.0: dependency installation, strict typecheck, 3 test files / 29 tests, the geometric focus-group boundary regression test, and production build all succeeded. Physical TiVo-device acceptance remains pending; desktop CI does not certify the TV runtime.
 
 ## M2 — Provider and catalogue ingestion
 
