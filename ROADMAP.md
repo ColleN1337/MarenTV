@@ -135,20 +135,20 @@ Performance and memory acceptance thresholds are not set in advance by this road
 **Status:** IN PROGRESS
 
 The current M1 implementation on `main` includes:
-- Application composition root with lifecycle cleanup and retryable error boundary.
+- Application composition root with lifecycle cleanup, runtime-error surface disposal, and retryable error boundary.
 - Strict TypeScript checks, ESLint policy, Vitest/jsdom conventions, and CI lint/typecheck/test/build steps.
 - TV-first shell with Home, Live TV, and Film & Series navigation placeholders.
 - Standard DOM remote-key mapping, configurable legacy-key overrides, directional focus handling, and horizontal focus-group boundaries.
 - View history and restoration of the last focused control when returning to a view.
 - Runtime/API-presence capability detection without treating API presence as proof of codec, storage-quota, CORS, or device compatibility.
 - Fixed-code diagnostics that do not accept raw exception objects, stack traces, URLs, or provider payloads.
-- Automated platform, focus, navigation, diagnostics, error-boundary, and app-bootstrap tests.
+- Automated platform, focus, navigation, diagnostics, error-boundary, runtime-recovery lifecycle, and app-bootstrap tests.
 
 **Automated validation evidence (12 December 2026):**
-- GitHub Actions run #27: PASS — [workflow run](https://github.com/ColleN1337/MarenTV/actions/runs/48954346468).
+- GitHub Actions run #31: PASS — [workflow run](https://github.com/ColleN1337/MarenTV/actions/runs/48956292497).
 - Node.js 22.13.0 and ESLint 10.10 toolchain.
 - ESLint: PASS; TypeScript strict typecheck: PASS.
-- Vitest: 7 test files and 40 tests passed.
+- Vitest: 7 test files and 42 tests passed.
 - Vite production build: PASS. Build output is a desktop/browser bundle; TiVo compatibility is not implied.
 
 **Pending / NOT TESTED:**
