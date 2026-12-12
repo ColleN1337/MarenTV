@@ -34,7 +34,7 @@ The following are not implemented or verified yet:
 
 - TiVo device access, physical-device compatibility, and deployment permissions.
 - IPTV provider access, M3U/Xtream, XMLTV/EPG, or TMDB.
-- Video playback, codec support, player recovery, or remote-control navigation.
+- Video playback, codec support, and player recovery; physical TiVo remote event mapping and on-device navigation remain NOT TESTED.
 - Persistent credential handling, production storage policy, or security validation.
 - Performance, memory, scale, and real-device acceptance measurements.
 
