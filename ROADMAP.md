@@ -4,7 +4,7 @@
 **Application model:** Standalone TypeScript / HTML5 web application  
 **Reference project:** https://github.com/bugrakoc/PopTV  
 **Roadmap basis:** PopTV TiVo OS Technical Feasibility Report, 12 December 2026  
-**Status:** M1 IN PROGRESS — limited-scope foundation work explicitly authorized; M0 device feasibility remains NOT STARTED.
+**Status:** M0 IN PROGRESS (device access confirmed; exact model/runtime and test route pending); M1 IN PROGRESS.
 
 ---
 
@@ -58,6 +58,22 @@ The following are not implemented or verified yet:
 ---
 
 ## 4. M0 — Feasibility prototype and decision gate
+
+**Status:** IN PROGRESS — owner confirms access to a personally owned Hi-Level television. Exact model, firmware, TiVo OS presence, and developer launch route have not yet been recorded. No M0 test has passed on hardware.
+
+**Initial target-device record (12 December 2026):**
+
+| Field | Current evidence | Status |
+|---|---|---|
+| Ownership/access | Owner has their own Hi-Level TV and can physically test it | CONFIRMED |
+| Exact model / product code | Not supplied; must be read from the rear product label or Settings > About | PENDING |
+| Operating system | TiVo OS not yet confirmed on this exact unit | NOT TESTED |
+| Firmware / software build | Not supplied | PENDING |
+| URL Loader availability | Not checked on device | NOT TESTED |
+| Developer PIN / authorized access | Not confirmed; do not share PIN in chat or repository | NOT TESTED |
+| Remote model / key events | Not recorded | NOT TESTED |
+
+Hi-Level is a brand, not a sufficient platform identifier. Public product listings include Hi-Level televisions with different operating systems, while some exact Hi-Level models are documented as TiVo-powered. Treat these as candidate references only; do not infer the owner’s platform from brand or screen size. See [M0 device test plan](./docs/M0-DEVICE-TEST-PLAN.md).
 
 **Purpose:** Determine whether the intended IPTV use case can be supported on the actual TiVo device and through an allowed development and distribution path. This is a small technical prototype, not the production application.
 

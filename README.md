@@ -4,8 +4,8 @@ A standalone TypeScript/HTML5 IPTV application targeting TiVo OS.
 
 ## Status
 
-- **Current milestone:** M1 — application foundation and TV navigation (**IN PROGRESS**).
-- **M0 feasibility:** NOT STARTED. Physical TiVo device access and runtime compatibility have not been verified.
+- **Current milestones:** M0 feasibility (**IN PROGRESS**) and M1 foundation (**IN PROGRESS**).
+- **Device access:** Owner has a Hi-Level TV. Exact model, firmware, TiVo OS presence, and authorized launch route are pending; no physical test has passed yet.
 - **Target platform:** TiVo OS. A desktop browser is used for development and automated tests only.
 - **Stack:** TypeScript, Vite, ESLint, Vitest, jsdom.
 - **Reference project:** [bugrakoc/PopTV](https://github.com/bugrakoc/PopTV), used as a behavioral reference only.
@@ -67,4 +67,4 @@ docs/           Architecture decisions
 - Never commit real provider URLs, credentials, tokens, or personal playlist data.
 - License to be determined before public distribution.
 
-See [ROADMAP.md](./ROADMAP.md) for milestones, decision gates, and current evidence.
+See [ROADMAP.md](./ROADMAP.md) for milestones, decision gates, and current evidence. The first hardware-validation checklist is [docs/M0-DEVICE-TEST-PLAN.md](./docs/M0-DEVICE-TEST-PLAN.md).
