@@ -72,6 +72,7 @@ function createNavigation(): {
     liveButton,
     libraryButton,
     homeAction,
+    livePrimary: live.button,
     liveAction
   };
 }
@@ -108,7 +109,8 @@ describe("ViewNavigator", () => {
     fixture.homeAction.focus();
     navigator.navigate("live");
 
-    expect(document.activeElement).toBe(fixture.liveAction);
+    expect(document.activeElement).toBe(fixture.livePrimary);
+    fixture.liveAction.focus();
     navigator.back();
 
     expect(navigator.currentView).toBe("home");
