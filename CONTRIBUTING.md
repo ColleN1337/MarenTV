@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node.js 20.19+ or 22.12+, then run:
+Use Node.js 20.19+, 22.13+, or 24+, then run:
 
 ```bash
 npm install
