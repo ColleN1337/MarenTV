@@ -1,17 +1,34 @@
 # MarenTV architecture
 
+## Principles
+
 - Standalone TypeScript/HTML5 application; Android/Kotlin UI is not ported.
-- Domain logic stays independent from browser and TiVo APIs.
+- Domain logic stays independent from DOM, browser storage, network APIs, and TiVo-specific APIs.
 - Device-specific behavior is isolated behind platform adapters.
-- Playback remains an unimplemented future abstraction; codec/container support is not assumed.
+- Runtime API detection does not imply media, codec, CORS, storage-quota, or device compatibility.
 - Validate against the actual target TV before making compatibility claims.
+- Remote content and exceptions are untrusted; never render remote strings as HTML or write raw exceptions to diagnostics.
 
 ## Layers
 
-`app/` composition; `core/` pure utilities; `domain/` models and use cases; `data/` future data adapters; `player/` future playback boundary; `platform/browser/` browser adapter; `platform/tivo/` TiVo adapter; `ui/` TV-first UI and focus navigation; `tests/` contracts.
+- `app/`: composition root, lifecycle management, and error boundary.
+- `core/`: pure diagnostics contracts and future platform-independent utilities.
+- `domain/`: future models and use cases.
+- `data/`: future provider and storage adapters.
+- `player/`: future playback boundary.
+- `platform/`: runtime detection and future browser/TiVo adapters.
+- `ui/focus/`: DOM remote-key normalization and D-pad focus management.
+- `ui/navigation/`: view history and focus restoration.
+- `ui/`: semantic TV-first shell.
+- `tests/`: unit, DOM contract, and app integration tests.
 
-## Scope
+## M1 boundaries
 
-Scaffold only. No playlists, Xtream, EPG, TMDB, playback, proxy, credential persistence, or M0 device feasibility work.
+- Default remote mapping accepts standard DOM key values only. Vendor key-code overrides can be injected after the actual remote has been tested.
+- Platform capabilities report API presence only. They do not claim HLS/DASH/TS/codec support.
+- Diagnostics accept fixed diagnostic codes, not raw exception messages, stack traces, URLs, or provider payloads.
+- The M1 Live TV and Film & Series routes are placeholders; they contain no data integration or playback.
 
-The ES2017 Vite target is a starting point, not proof of TiVo compatibility. Confirm the target TiVo OS/Vewd browser version and supported APIs before choosing final media libraries.
+## Current validation
+
+M1 is IN PROGRESS. Automated desktop CI can validate code behavior but is not a substitute for the M0 device-access and physical TiVo acceptance tests.
