@@ -42,6 +42,38 @@ describe("createApp", () => {
     );
   });
 
+  it("disposes the active focus surface before showing runtime recovery UI", () => {
+    root = document.createElement("div");
+    document.body.append(root);
+    app = createApp(root, platform);
+
+    const previousShell = root.querySelector<HTMLElement>(".app-shell");
+    const previousControl = previousShell?.querySelector<HTMLButtonElement>(
+      "[data-focus-primary]"
+    );
+
+    expect(previousShell).not.toBeNull();
+    expect(previousControl).not.toBeNull();
+
+    window.dispatchEvent(new Event("error", { cancelable: true }));
+
+    expect(root.querySelector('[role="alert"]')).not.toBeNull();
+
+    const keyEvent = new KeyboardEvent("keydown", {
+      key: "ArrowRight",
+      bubbles: true,
+      cancelable: true
+    });
+    previousControl?.dispatchEvent(keyEvent);
+
+    expect(keyEvent.defaultPrevented).toBe(false);
+
+    root.querySelector<HTMLButtonElement>(".app-error button")?.click();
+
+    expect(root.querySelector(".app-shell")).not.toBeNull();
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+  });
+
   it("navigates to a placeholder view and restores the previous view on Back", () => {
     root = document.createElement("div");
     document.body.append(root);

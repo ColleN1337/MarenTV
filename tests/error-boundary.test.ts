@@ -39,6 +39,32 @@ describe("AppErrorBoundary", () => {
     expect(retry).toHaveBeenCalledTimes(1);
   });
 
+  it("cleans up once per failure and allows cleanup again after retry", () => {
+    root = document.createElement("div");
+    document.body.append(root);
+    const cleanup = vi.fn();
+    const retry = vi.fn();
+
+    boundary = new AppErrorBoundary({
+      root,
+      diagnostics: createDiagnostics({ write: vi.fn() }),
+      targetWindow: window,
+      onRetry: retry,
+      onCapture: cleanup
+    });
+
+    boundary.capture("APP_RUNTIME_ERROR");
+    boundary.capture("UNHANDLED_REJECTION");
+
+    expect(cleanup).toHaveBeenCalledTimes(1);
+
+    root.querySelector("button")?.click();
+    expect(retry).toHaveBeenCalledTimes(1);
+
+    boundary.capture("APP_RUNTIME_ERROR");
+    expect(cleanup).toHaveBeenCalledTimes(2);
+  });
+
   it("captures unhandled runtime errors without exposing their payload", () => {
     root = document.createElement("div");
     document.body.append(root);

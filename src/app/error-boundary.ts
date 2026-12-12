@@ -7,6 +7,7 @@ export interface AppErrorBoundaryOptions {
   root: HTMLElement;
   diagnostics: Diagnostics;
   onRetry: () => void;
+  onCapture?: () => void;
   targetWindow: Window;
 }
 
@@ -14,13 +15,16 @@ export class AppErrorBoundary {
   private readonly root: HTMLElement;
   private readonly diagnostics: Diagnostics;
   private readonly onRetry: () => void;
+  private readonly onCapture?: () => void;
   private readonly targetWindow: Window;
   private installed = false;
+  private captured = false;
 
   constructor(options: AppErrorBoundaryOptions) {
     this.root = options.root;
     this.diagnostics = options.diagnostics;
     this.onRetry = options.onRetry;
+    this.onCapture = options.onCapture;
     this.targetWindow = options.targetWindow;
   }
 
@@ -38,6 +42,12 @@ export class AppErrorBoundary {
   }
 
   capture(code: DiagnosticCode): void {
+    if (this.captured) {
+      return;
+    }
+
+    this.captured = true;
+    this.onCapture?.();
     this.diagnostics.report("error", code);
 
     const panel = this.root.ownerDocument.createElement("main");
@@ -60,7 +70,7 @@ export class AppErrorBoundary {
     retry.type = "button";
     retry.className = "action-button action-button-primary";
     retry.textContent = "Yeniden dene";
-    retry.addEventListener("click", this.onRetry);
+    retry.addEventListener("click", this.handleRetry);
 
     panel.append(eyebrow, title, description, retry);
     this.root.replaceChildren(panel);
@@ -79,6 +89,11 @@ export class AppErrorBoundary {
     );
     this.installed = false;
   }
+
+  private readonly handleRetry = (): void => {
+    this.captured = false;
+    this.onRetry();
+  };
 
   private readonly handleWindowError = (event: Event): void => {
     event.preventDefault();

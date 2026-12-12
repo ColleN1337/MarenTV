@@ -24,9 +24,10 @@
 
 ## M1 boundaries
 
-- Default remote mapping accepts standard DOM key values only. Vendor key-code overrides can be injected after the actual remote has been tested.
+- Default remote mapping accepts standard DOM key values only. Vendor key-code and unverified legacy aliases can be injected after the actual remote has been tested.
 - Platform capabilities report API presence only. They do not claim HLS/DASH/TS/codec support.
 - Diagnostics accept fixed diagnostic codes, not raw exception messages, stack traces, URLs, or provider payloads.
+- Runtime failures dispose the active focus/navigation surface before displaying recovery UI; retry mounts a fresh surface.
 - The M1 Live TV and Film & Series routes are placeholders; they contain no data integration or playback.
 
 ## Current validation

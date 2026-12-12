@@ -56,7 +56,8 @@ export function createApp(
     root,
     diagnostics,
     targetWindow,
-    onRetry: () => mount()
+    onRetry: () => mount(),
+    onCapture: cleanupSurface
   });
 
   const updateStatus = (message: string): void => {

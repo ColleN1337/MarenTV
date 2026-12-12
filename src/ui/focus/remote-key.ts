@@ -22,14 +22,13 @@ const STANDARD_KEYS: Readonly<Record<string, RemoteCommand>> = {
   Spacebar: "select",
   Escape: "back",
   Backspace: "back",
-  BrowserBack: "back",
-  GoBack: "back"
+  BrowserBack: "back"
 };
 
 /**
- * Maps standard DOM KeyboardEvent values. Device-specific numeric key codes
- * are intentionally not assumed until the target TiVo remote is verified.
- * They can be injected later through RemoteKeyOverrides.
+ * Maps standard DOM KeyboardEvent values. Device-specific or legacy aliases
+ * and numeric key codes are intentionally not assumed until the target TiVo
+ * remote is verified. They can be injected through RemoteKeyOverrides.
  */
 export function normalizeRemoteKey(
   key: string,

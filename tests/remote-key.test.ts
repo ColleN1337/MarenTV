@@ -12,10 +12,18 @@ describe("normalizeRemoteKey", () => {
     [" ", "select"],
     ["Escape", "back"],
     ["Backspace", "back"],
-    ["BrowserBack", "back"],
-    ["GoBack", "back"]
+    ["BrowserBack", "back"]
   ] as const)("maps %s to %s", (key, expected) => {
     expect(normalizeRemoteKey(key)).toBe(expected);
+  });
+
+  it("requires an explicit override for an unverified Back alias", () => {
+    expect(normalizeRemoteKey("GoBack")).toBe("none");
+    expect(
+      normalizeRemoteKey("GoBack", undefined, {
+        keys: { GoBack: "back" }
+      })
+    ).toBe("back");
   });
 
   it("does not assume an unverified vendor key code", () => {
