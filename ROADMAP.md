@@ -1,7 +1,7 @@
 # MarenTV Development Roadmap
 
 **Current milestone:** M1 — Foundation  
-**Implementation status:** Source scaffold and automated test definitions added; execution/CI validation pending.  
+**Implementation status:** M1 source implementation and automated CI validation passed (GitHub Actions run #3, 12 December 2026). Physical TiVo-device validation remains open.  
 **Platform status:** TiVo OS compatibility is not yet established on a physical target device.
 
 This roadmap follows the M0–M9 sequence in the TiVo OS technical feasibility report dated 12 December 2026. The roadmap is an implementation plan, not a claim that the physical-device feasibility gate has passed.
@@ -60,7 +60,7 @@ M1 can establish the UI and navigation foundation while M0 is open, but provider
 - [x] Prefer geometric navigation when layout metrics are available; use explicit focus rows/groups as a deterministic fallback.
 - [x] Add Vitest + jsdom tests for key mapping, focus movement and application bootstrap.
 - [x] Add GitHub Actions validation for typecheck, tests and production build.
-- [ ] Run dependency installation, typecheck, automated tests and production build; obtain a green CI result.
+- [x] Run dependency installation, typecheck, automated tests and production build; obtain a green CI result.
 - [ ] Validate D-pad focus and key delivery on the actual TiVo target. This requires the M0 device-access gate.
 
 ### M1 acceptance criteria
@@ -71,7 +71,7 @@ M1 can establish the UI and navigation foundation while M0 is open, but provider
 4. Focus remains visible and usable at TV-sized resolutions.
 5. No provider credentials, playlist parsing, network proxy or media playback code is introduced.
 
-**Current result:** implementation files and test definitions are in the branch. Command execution and physical-device acceptance have not been reported as passing.
+**Current result:** GitHub Actions run #3 on 12 December 2026 passed on Node.js 22.12.0: dependency installation, strict typecheck, 3 test files / 29 tests and production build all succeeded. Physical TiVo-device acceptance remains pending; desktop CI does not certify the TV runtime.
 
 ## M2 — Provider and catalogue ingestion
 
