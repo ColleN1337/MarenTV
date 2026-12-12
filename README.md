@@ -5,7 +5,7 @@ A standalone TypeScript/HTML5 IPTV application targeting TiVo OS.
 ## Status
 
 - **Current milestones:** M0 feasibility (**IN PROGRESS**) and M1 foundation (**IN PROGRESS**).
-- **Device access:** Owner has a Hi-Level TV. Exact model, firmware, TiVo OS presence, and authorized launch route are pending; no physical test has passed yet.
+- **Device access:** Owner has a Hi-Level 40HRT900 (TiVo-powered model). A clear remote photo has been inspected; firmware, actual running runtime, authorized launch route and hardware test results are pending. No hardware execution test has passed.
 - **Target platform:** TiVo OS. A desktop browser is used for development and automated tests only.
 - **Stack:** TypeScript, Vite, ESLint, Vitest, jsdom.
 - **Reference project:** [bugrakoc/PopTV](https://github.com/bugrakoc/PopTV), used as a behavioral reference only.
@@ -68,3 +68,7 @@ docs/           Architecture decisions
 - License to be determined before public distribution.
 
 See [ROADMAP.md](./ROADMAP.md) for milestones, decision gates, and current evidence. The first hardware-validation checklist is [docs/M0-DEVICE-TEST-PLAN.md](./docs/M0-DEVICE-TEST-PLAN.md).
+
+## Resume development
+
+Development was paused at the owner's request on 12 December 2026. Read [AGENTS.md](./AGENTS.md), [the Codex handoff](./docs/HANDOFF.md), and the roadmap before resuming. The original [technical feasibility report](./docs/PopTV_TiVo_OS_Teknik_Fizibilite_Raporu_2026-12-12.md) is retained as a historical baseline.

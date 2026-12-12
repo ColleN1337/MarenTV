@@ -14,7 +14,7 @@ Do not identify the target only as “Hi-Level”. Record:
 - [x] Model identity is a TiVo OS model: the model-specific manual cover states “Smart TV Powered by TiVo”; retail listing also states “Powered by TiVo”.
 - [ ] Confirm the running unit's User-Agent contains `TiVoOS/` when launched in the app/browser context (this verifies runtime, not just model family).
 - [ ] TV resolution and region.
-- [ ] Remote-control model or a clear photo of the remote (avoid including personal information).
+- [x] Clear photo of the Hi-Level remote supplied by the owner and inspected on 12 December 2026. Exact remote model code is unknown. Physical key layout is recorded below; F10 event delivery remains NOT TESTED.
 
 The model code is normally printed on the rear product label. Do not open the TV or enter an undocumented service menu to collect this information.
 
@@ -39,7 +39,7 @@ If URL Loader is absent or a PIN/certificate is unavailable, mark F01 **BLOCKED*
 
 ## 3. First on-device smoke test
 
-After F01 is confirmed and an authorized route exists:
+After the authorized launch route is established, use the first successful test-page launch to complete F01 and proceed to runtime/shell checks:
 
 - [ ] Serve the current MarenTV production build from a reachable local development host on the same network.
 - [ ] Open the exact build URL on the TV using the authorized route.
@@ -88,6 +88,24 @@ Copy this template for each test:
 
 A test is PASS only when the listed pass condition is observed on the actual target TV. Desktop CI, screenshots of another model, and API-presence checks are not device evidence.
 
-## 6. Immediate next action
+## 6. Remote photo observation and proposed controls (F10)
 
-Provide the exact model code from the rear label (or a photo of that label with serial number and barcode covered) and the software version shown in Settings > About. Once confirmed, we can select the correct TiVo OS test path and prepare the smallest device diagnostic build. Never send a developer PIN or provider credentials.
+The owner supplied a clear Hi-Level-branded remote photo on 12 December 2026. The remote has a TiVo-logo Home key, Settings gear, D-pad and OK, separate BACK and EXIT, numeric keypad 0–9, P+/P−, INFO, transport controls (rewind, stop, fast-forward, record, play, pause), red/green/yellow/blue keys, volume/mute, source and dedicated app shortcuts. The exact remote model code is not visible. This is a visual inventory, not an event capture. The raw photo is not stored in the repository.
+
+| Physical control | Proposed MarenTV behavior (not implemented or verified by this observation) |
+|---|---|
+| D-pad | Directional navigation |
+| OK | Select / confirm |
+| BACK | Return to previous view |
+| EXIT | Exit only if the authorized runtime supports it |
+| P+/P− | Channel switching (later milestone) |
+| 0–9 | Channel-number input (later milestone) |
+| INFO | Stream information (later milestone) |
+| Play / pause / stop; rewind / fast-forward | Media controls where supported (later milestone) |
+| Red / green / yellow / blue | Favorites / categories / search / EPG (proposed later UX, not approved implementation) |
+
+System keys and app shortcuts may be intercepted by the TV. Do not assume any key is delivered to JavaScript. Capture actual key, code, legacy keyCode if available, repeat and event type on the approved diagnostic page; document focus and system interception behavior. No new default mappings are authorized by this observation. F10 remains NOT TESTED.
+
+## 7. Immediate next action (resume after pause)
+
+The owner requested a pause on 12 December 2026. On resumption, request the software/firmware version from the TV Settings > About / System Information screen and check All Apps for URL Loader using the TiVo Home key. Do not ask again for the confirmed model or remote photo. Confirm the approved developer route, then prepare the smallest diagnostic page and run F01/F02/F10; record actual evidence before marking results. Never send a developer PIN or provider credentials. See [HANDOFF.md](./HANDOFF.md).

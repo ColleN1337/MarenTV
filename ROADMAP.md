@@ -4,7 +4,7 @@
 **Application model:** Standalone TypeScript / HTML5 web application  
 **Reference project:** https://github.com/bugrakoc/PopTV  
 **Roadmap basis:** PopTV TiVo OS Technical Feasibility Report, 12 December 2026  
-**Status:** M0 IN PROGRESS (device access confirmed; exact model/runtime and test route pending); M1 IN PROGRESS.
+**Status:** M0 IN PROGRESS (target model and remote layout documented; firmware, actual runtime and authorized launch route pending); M1 IN PROGRESS. Owner-requested pause on 12 December 2026; resume from [HANDOFF.md](./docs/HANDOFF.md).
 
 ---
 
@@ -28,11 +28,11 @@ The first target is TiVo OS. Keeping the codebase adaptable to other web-based T
 
 ## 2. Current repository baseline
 
-The repository contains a TypeScript/Vite application shell. M1 implementation is now in progress on `main`, building on the scaffold. M0 device feasibility is separate and has not been started or passed.
+The repository contains a TypeScript/Vite application shell. M1 implementation is now in progress on `main`, building on the scaffold. M0 device feasibility is in progress and has not passed.
 
 The following are not implemented or verified yet:
 
-- TiVo device access, physical-device compatibility, and deployment permissions.
+- Physical-device launch, runtime compatibility, and deployment permissions (owner's physical access to the target TV is confirmed).
 - IPTV provider access, M3U/Xtream, XMLTV/EPG, or TMDB.
 - Video playback, codec support, and player recovery; physical TiVo remote event mapping and on-device navigation remain NOT TESTED.
 - Persistent credential handling, production storage policy, or security validation.
@@ -59,7 +59,7 @@ The following are not implemented or verified yet:
 
 ## 4. M0 — Feasibility prototype and decision gate
 
-**Status:** IN PROGRESS — owner confirms access to a personally owned Hi-Level television. Exact model, firmware, TiVo OS presence, and developer launch route have not yet been recorded. No M0 test has passed on hardware.
+**Status:** IN PROGRESS — owner confirms access to a personally owned Hi-Level 40HRT900, a TiVo-powered model. Remote layout inspected from an owner-provided photo; actual firmware/runtime and authorized developer launch route are pending. No M0 execution test has passed on hardware.
 
 **Initial target-device record (12 December 2026):**
 
@@ -71,7 +71,7 @@ The following are not implemented or verified yet:
 | Firmware / software build | Not supplied; check Settings > About / System Information | PENDING |
 | URL Loader availability | Not checked on device | NOT TESTED |
 | Developer PIN / authorized access | Not confirmed; do not share PIN in chat or repository | NOT TESTED |
-| Remote model / key events | Not recorded | NOT TESTED |
+| Remote layout / key events | Owner-provided Hi-Level remote photo inspected; D-pad, OK, BACK, EXIT, numeric, channel, media and colored keys are visible. Exact remote model code unknown; event values unobserved. | LAYOUT CONFIRMED; F10 NOT TESTED |
 
 The owner-confirmed 40HRT900 matches the model-specific manual titled “40HRT900 40” FHD Smart TV Powered by TiVo” and the product listing. TiVo OS is therefore confirmed for the model identity; the actual unit's running firmware/runtime still needs on-device confirmation (User-Agent should contain `TiVoOS/`). See [M0 device test plan](./docs/M0-DEVICE-TEST-PLAN.md).
 
@@ -168,7 +168,7 @@ The current M1 implementation on `main` includes:
 - Vite production build: PASS. Build output is a desktop/browser bundle; TiVo compatibility is not implied.
 
 **Pending / NOT TESTED:**
-- Target TiVo TV model, firmware, and approved developer route are not yet recorded.
+- Hi-Level 40HRT900 target model is recorded; firmware, actual runtime, and approved developer route remain unverified.
 - Actual TiVo remote key event values and vendor-specific mapping are NOT TESTED. Only standard DOM keys are enabled by default; vendor mappings remain injectable.
 - Launch, focus behavior, and view navigation on physical TiVo hardware are NOT TESTED.
 - Production-bundle compatibility with the target Vewd/Chromium version is NOT TESTED.
@@ -360,6 +360,6 @@ Do not mark a milestone DONE solely because files or placeholder directories exi
 
 - [PopTV source repository](https://github.com/bugrakoc/PopTV) — behavioral and test reference; keep it separate from MarenTV.
 - [TiVo Smart TV developer documentation](https://developers.tivo.com/smart-tv/intro) — platform, runtime, media, security, storage, debugging, input, and distribution requirements.
-- Feasibility baseline: **PopTV_TiVo_OS_Teknik_Fizibilite_Raporu_2026-12-12.md** (12 December 2026).
+- Feasibility baseline: [PopTV_TiVo_OS_Teknik_Fizibilite_Raporu_2026-12-12.md](./docs/PopTV_TiVo_OS_Teknik_Fizibilite_Raporu_2026-12-12.md) (12 December 2026; historical report, not current status).
 
 This roadmap is a planned sequence, not proof that any milestone has passed. M0 evidence and its decision gate take precedence over the later feature schedule.

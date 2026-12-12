@@ -16,8 +16,9 @@ Treat these documents as the source of truth. If implementation and documentatio
 ## 2. Current project status and scope control
 
 - MarenTV is a standalone TypeScript/HTML5 application targeting TiVo OS.
-- The current milestone is **M1 — IN PROGRESS**.
-- **M0 feasibility is NOT STARTED and has not passed.** Desktop builds and CI results are not evidence of TiVo device compatibility.
+- The current milestones are **M0 — IN PROGRESS** and **M1 — IN PROGRESS**.
+- **M0 feasibility has not passed.** The Hi-Level 40HRT900 target model and physical remote layout are documented; firmware, authorized launch access, runtime and all hardware execution tests remain unverified. Desktop builds and CI results are not evidence of TiVo device compatibility.
+- For the paused development session and precise resumption point, read `docs/HANDOFF.md` before continuing. The owner requested a pause on 12 December 2026 and intends to resume with Codex; do not treat this handoff as authorization to expand scope.
 - The project owner authorized limited-scope M1 foundation work on 12 December 2026. That authorization is not an M0 GO decision.
 - Do not start M2 provider/data integration, M3 playback, credential persistence, helper services, or other work beyond the currently authorized scope without explicit project-owner approval and any required roadmap decision gate.
 - Do not mark a milestone DONE, report a capability as supported, or describe a device test as passed unless its documented exit criteria and evidence exist.
