@@ -2,14 +2,15 @@
 
 A TiVo OS–targeted IPTV application built with TypeScript and HTML5.
 
-> The repository currently contains the development foundation only. IPTV features and the M0 device-feasibility prototype are intentionally out of scope until explicitly approved.
+> The repository is currently implementing the M1 application foundation. IPTV provider integrations and playback are intentionally not part of M1.
 
 ## Status
 
-- Project scaffold: in progress
-- Platform: TiVo OS (Vewd/Chromium-based runtime; target-device compatibility must be verified)
-- Stack: TypeScript, Vite, Vitest
-- Architecture: platform-independent core with browser and TiVo adapters
+- **Current milestone:** M1 — web application foundation, test infrastructure, focus and navigation.
+- **M0 device feasibility:** physical-device verification remains open. The feasibility report is an architecture assessment, not proof of runtime compatibility.
+- **Target platform:** TiVo OS (Vewd/Chromium-based runtime; target-device compatibility must be verified).
+- **Stack:** TypeScript, Vite, Vitest and jsdom.
+- **Architecture direction:** platform-independent application code with a narrow boundary for future browser/TiVo-specific behavior.
 
 ## Requirements
 
@@ -18,38 +19,47 @@ A TiVo OS–targeted IPTV application built with TypeScript and HTML5.
 
 ## Development
 
-```bash
+~~~bash
 npm install
 npm run dev
 npm run typecheck
 npm test
 npm run build
-```
+~~~
+
+The development server is available on the host's network interface. Use a browser first for iteration; a desktop browser run does **not** establish TiVo OS compatibility.
+
+## M1 foundation
+
+- TV-first application shell with responsive layout and visible focus styling.
+- D-pad/arrow navigation, Enter/OK activation and Back/Esc handling.
+- Geometric focus movement with explicit row/group fallback for deterministic navigation.
+- Unit and DOM integration tests using Vitest and jsdom.
+- GitHub Actions checks for typecheck, test and production build.
 
 ## Project structure
 
-```text
+~~~text
 src/
   app/          Application composition and bootstrap
-  core/         Platform-independent primitives
-  domain/       Domain contracts and models
-  data/         Data-source and storage adapters (scaffold only)
-  player/       Playback abstraction (no implementation yet)
-  platform/
-    browser/    Browser runtime adapter
-    tivo/       TiVo-specific capability boundary
-  ui/           TV-first UI shell and focus/navigation foundation
+  core/         Platform-independent primitives (added as needed)
+  domain/       Domain contracts and models (future milestones)
+  data/         Data-source and storage adapters (future milestones)
+  player/       Playback abstraction (future milestones)
+  platform/     Browser and TiVo capability boundaries (future milestones)
+  ui/
+    focus/      Remote-key normalization and focus navigation
+    shell/      TV-first application shell
   styles/       Global styles and design tokens
-tests/          Unit and contract tests
-```
+tests/          Unit and DOM contract tests
+~~~
 
 ## Scope and guardrails
 
 - PopTV is a behavioral and domain reference; Android/Kotlin code is not copied or ported verbatim.
-- No IPTV playlists, provider credentials, streams, proxy, EPG, TMDB integration, or playback implementation are included in this scaffold.
-- M0 feasibility work on a physical TiVo device is a separate, approval-gated phase.
-- Never commit real provider URLs, credentials, tokens, or personal playlist data.
+- M1 does not include IPTV playlists, provider credentials, streams, proxy, EPG, TMDB integration, persistent account storage or video playback.
+- M0 physical-device feasibility remains a separate validation gate. Do not claim TiVo compatibility from desktop-browser tests.
+- Never commit real provider URLs, credentials, tokens or personal playlist data.
+- License to be determined before public distribution.
 
-## License
-
-License to be determined before public distribution.
+See [ROADMAP.md](./ROADMAP.md) for milestone scope and acceptance criteria.
